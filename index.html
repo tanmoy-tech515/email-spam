@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Email Spam Detection</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Email Spam Detection</h1>
+    <p class="subtitle">AI-based spam classification using LSTM</p>
+
+    <!-- FORM -->
+    <form method="POST">
+        <textarea
+            id="emailText"
+            name="email_text"
+            placeholder="Paste email text here..."
+            required
+            oninput="resetResult()"></textarea>
+
+        <div class="buttons">
+            <button type="submit" class="check-btn">Check</button>
+            <button type="button" class="clear-btn" onclick="clearText()">Clear</button>
+        </div>
+    </form>
+
+    <!-- RESULT -->
+    {% if prediction %}
+    <div id="resultBox" class="result {{ 'spam' if prediction == 'Spam' else 'ham' }}">
+        Result: {{ prediction }} <br>
+        Confidence: {{ confidence }}%
+    </div>
+    {% endif %}
+
+    <div class="footer">
+        © 2026 | AI Spam Filter
+    </div>
+</div>
+
+<!-- SCRIPT -->
+<script>
+function clearText() {
+    document.getElementById("emailText").value = "";
+    resetResult();
+}
+
+function resetResult() {
+    const result = document.getElementById("resultBox");
+    if (result) {
+        result.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
